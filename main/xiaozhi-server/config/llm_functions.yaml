@@ -1,0 +1,47 @@
+functions:
+  - name: create_reminder
+    description: "创建倒计时提醒。当用户说'X分钟后提醒我做什么'时使用此函数，如'5分钟后提醒我喝水'"
+    parameters:
+      type: object
+      required: ["delay_seconds", "message", "device_id"]
+      properties:
+        delay_seconds:
+          type: integer
+          description: "延迟的秒数。5分钟=300，10分钟=600，1小时=3600"
+        message:
+          type: string
+          description: "提醒的内容，如'喝水'、'开会'、'休息'等"
+        device_id:
+          type: string
+          description: "当前设备的唯一标识"
+        user_id:
+          type: string
+          description: "用户的唯一标识（可选）"
+  
+  - name: create_schedule_reminder
+    description: "创建定时提醒。当用户说'几点几分提醒我做什么'时使用此函数，如'晚上8点提醒我睡觉'"
+    parameters:
+      type: object
+      required: ["hour", "minute", "message", "device_id"]
+      properties:
+        hour:
+          type: integer
+          description: "小时数，0-23，如早上7点=7，晚上8点=20"
+        minute:
+          type: integer
+          description: "分钟数，0-59"
+        message:
+          type: string
+          description: "提醒的内容"
+        repeat:
+          type: integer
+          description: "重复次数，0表示不重复，大于0表示具体次数"
+        interval:
+          type: integer
+          description: "重复间隔秒数，如每小时=3600，每天=86400"
+        device_id:
+          type: string
+          description: "设备ID"
+        user_id:
+          type: string
+          description: "用户ID（可选）"
